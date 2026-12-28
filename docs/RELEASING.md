@@ -13,13 +13,15 @@ Versions are set at build time, so the 0.1.x in the repo only shows in local bui
 
 ## One-time setup
 
-1. In PowerShell: `npx tauri signer generate -w $HOME\.tauri\drift.key`, and pick a password. Keep the key file and password in a password
-   manager, never in the repo. Losing them means people have to install by hand once.
-2. Repo > **Settings > Secrets and variables > Actions > New repository secret**, three times:
-   - `TAURI_SIGNING_PRIVATE_KEY`: what's in `drift.key`
-   - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: the password
-   - `DRIFT_PUBKEY`: what's in `drift.key.pub`
+In PowerShell, from the repo's folder: `.\scripts\new-update-key.ps1`. It makes the key, gives GitHub these three secrets (Settings > Secrets and
+variables > Actions), and copies the password for your password manager. The key itself stays in `.tauri` in your user folder.
 
-Making your own version? Use your own key, and change the address in `src-tauri/src/updates.rs` and `src-tauri/tauri.conf.json` to your repo.
+- `TAURI_SIGNING_PRIVATE_KEY`: the key
+- `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: its password
+- `DRIFT_PUBKEY`: the public half, built into the app
+
+Never put the key or password in the repo. Losing them means people have to install by hand once.
+
+Making your own version? Run it with `-Repo you/drift`, and change the address in `src-tauri/src/updates.rs` and `src-tauri/tauri.conf.json` to your repo.
 
 Windows only for now. On a Mac, `npm run dist` builds the app locally.
