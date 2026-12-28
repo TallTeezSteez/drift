@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<title>Save to Drift from Claude</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 16px/1.5 system-ui, sans-serif; background: #1e1e2e; color: #cdd6f4; }
+  main { max-width: 620px; margin: 0 auto; padding: 32px 20px 64px; }
+  img { width: 44px; height: 44px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: #a6adc8; }
+  ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .card { background: #313244; border-radius: 14px; padding: 20px; margin-top: 18px; }
+  label { display: block; margin: 0 0 12px; font-size: 14px; color: #bac2de; }
+  input { display: block; width: 100%; margin-top: 4px; padding: 11px 12px; font: inherit; color: #cdd6f4; background: #1e1e2e; border: 1px solid #585b70; border-radius: 10px; }
+  button { min-height: 44px; padding: 10px 18px; font: inherit; font-weight: 600; color: #1e1e2e; background: #cba6f7; border: 0; border-radius: 10px; cursor: pointer; }
+  button.quiet { color: #cdd6f4; background: #45475a; }
+  button:disabled { opacity: .6; }
+  a { color: #89b4fa; }
+  :focus-visible { outline: 2px solid #89b4fa; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  #msg { min-height: 24px; margin: 12px 0 0; color: #f9e2af; }
+  code { background: #1e1e2e; padding: 1px 6px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/mark.svg" alt="">
+  <h1>Save to Drift from Claude</h1>
+  <p>Say "save this to Drift" in any Claude chat, and it becomes a page in your notes. Say "open my camping list" in a new chat to add to it later.</p>
+
+  <form class="card" id="signin">
+    <h2 id="signTitle">Sign in with your Drift account</h2>
+    <label id="nameRow" hidden>Your name<input id="name" autocomplete="name" maxlength="40"></label>
+    <label>Email<input id="email" type="email" autocomplete="username" required></label>
+    <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+    <div class="row"><button id="go">Sign in</button><button type="button" class="quiet" id="swap" hidden>Make an account</button></div>
+  </form>
+
+  <div class="card" id="make" hidden>
+    <h2>Get your two pieces</h2>
+    <p id="had" hidden>You already set this up. Making new ones stops the old link and the old script, so you'd paste both again.</p>
+    <button id="makeBtn">Make my link and script</button>
+  </div>
+
+  <div id="steps" hidden>
+    <div class="card">
+      <h2>1. The link, for Claude</h2>
+      <ol>
+        <li>Click <b>Copy link</b>.</li>
+        <li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener noreferrer">Claude's connectors page</a>. Click <b>+</b> (or <b>Add</b>), then <b>Add custom connector</b>.</li>
+        <li>Name it <code>Drift</code> and paste the link. Click <b>Continue</b> if it asks, leave the sign-in choices as they are, and click <b>Add</b>.</li>
+      </ol>
+      <button id="copyLink">Copy link</button>
+    </div>
+    <div class="card">
+      <h2>2. The script, for your Unraid server</h2>
+      <ol>
+        <li>Click <b>Copy script</b>.</li>
+        <li>In Unraid, open <b>Settings</b>, then <b>User Scripts</b>, then <b>Add New Script</b>. Name it <code>drift-pickup</code>.</li>
+        <li>Click the gear next to it, then <b>Edit Script</b>. Delete what's there, paste, and click <b>Save Changes</b>.</li>
+        <li>In its schedule box pick <b>Custom</b>, type <code>*/5 * * * *</code> and click <b>Apply</b>.</li>
+        <li>Click <b>Run Script</b> once. It should say <b>Nothing waiting</b>.</li>
+      </ol>
+      <button id="copyScript">Copy script</button>
+    </div>
+    <p style="margin-top:18px">Claude can open the pages it saved, and nothing else in your notes. Copy both before you close this page. They're private, so don't post them anywhere. If you lose one, come back and make new ones.</p>
+  </div>
+  <p id="msg" role="status" aria-live="polite"></p>
+</main>
+<script>
+  // The sign-in and the two keys stay in this page's memory only. Closing the page forgets them.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var token = '', link = '', script = '', fresh = false;
+    var say = function (t) { $('msg').textContent = t; };
+    async function call(path, data) {
+      var r;
+      try { r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); }
+      catch (e) { throw new Error("Couldn't reach the Drift site. Check the internet connection."); }
+      var o = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error(o.error || 'Something went wrong. Try again.');
+      return o;
+    }
+    $('swap').onclick = function () {
+      fresh = !fresh;
+      $('nameRow').hidden = !fresh; $('name').required = fresh;
+      $('signTitle').textContent = fresh ? 'Make a Drift account' : 'Sign in with your Drift account';
+      $('go').textContent = fresh ? 'Make my account' : 'Sign in';
+      $('swap').textContent = fresh ? 'I have an account' : 'Make an account';
+      $('pw').autocomplete = fresh ? 'new-password' : 'current-password';
+      say('');
+    };
+    $('signin').onsubmit = async function (e) {
+      e.preventDefault(); $('go').disabled = true; say('');
+      try {
+        var o = await call('/api/account', { action: fresh ? 'signup' : 'signin', name: $('name').value, email: $('email').value, password: $('pw').value });
+        token = o.token; $('pw').value = '';
+        var s = await call('/api/send', { action: 'state', token: token });
+        $('signin').hidden = true; $('make').hidden = false; $('had').hidden = !s.made;
+        if (s.made) $('makeBtn').textContent = 'Make new ones';
+      } catch (err) { say(err.message); }
+      $('go').disabled = false;
+    };
+    $('makeBtn').onclick = async function () {
+      $('makeBtn').disabled = true; say('');
+      try {
+        var t = await fetch('/drift-pickup.sh');
+        if (!t.ok) throw new Error("Couldn't load the script. Try again.");
+        var text = await t.text();
+        var o = await call('/api/send', { action: 'make', token: token });
+        link = location.origin + '/api/mcp?k=' + o.send;
+        script = text.replace('__KEY__', o.pick).replace('__SITE__', location.origin);
+        $('make').hidden = true; $('steps').hidden = false;
+        call('/api/account', { action: 'signout', token: token }).catch(function () {}); token = '';
+      } catch (err) { say(err.message); }
+      $('makeBtn').disabled = false;
+    };
+    function copier(btn, get, words) {
+      $(btn).onclick = async function () {
+        try { await navigator.clipboard.writeText(get()); }
+        catch (e) {
+          var a = document.createElement('textarea'); a.value = get(); document.body.appendChild(a); a.select();
+          var ok = document.execCommand('copy'); a.remove();
+          if (!ok) { say("The browser didn't let the page copy. Try another browser."); return; }
+        }
+        $(btn).textContent = words; setTimeout(function () { $(btn).textContent = btn === 'copyLink' ? 'Copy link' : 'Copy script'; }, 2500);
+      };
+    }
+    copier('copyLink', function () { return link; }, 'Copied');
+    copier('copyScript', function () { return script; }, 'Copied');
+  })();
+</script>
+</body>
+</html>

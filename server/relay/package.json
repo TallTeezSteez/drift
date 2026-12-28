@@ -1,0 +1,9 @@
+{
+  "name": "drift-relay",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Drift's sharing server: live pages and shared spaces. Runs on the home server.",
+  "main": "relay.cjs",
+  "scripts": { "start": "node relay.cjs" },
+  "dependencies": { "lib0": "^0.2.99", "ws": "^8.18.0", "y-protocols": "^1.0.6", "yjs": "^13.6.0" }
+}

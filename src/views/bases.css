@@ -1,0 +1,198 @@
+/* Databases: Cards, List, folding groups, the Table's totals row and the "Shows" picker (baseViews).
+   Loaded with BaseView only. The older parts (.base, .basebar, .basetable, .board) stay in app.css. Theme variables only. */
+
+/* ---- Cards and List share one scroll area ---- */
+.bmany { flex: 1; min-height: 0; overflow: auto; padding: 2px 2px 12px; }
+
+/* Cards: a grid that reflows with the pane's width (split panes and tablet just get fewer columns). */
+.bcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; align-items: start; }
+.bcard {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 12px 12px; text-align: left;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink);
+  box-shadow: var(--shadow-1); cursor: pointer; font: inherit;
+  transition: border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+}
+.bcard:hover { border-color: var(--accent); box-shadow: var(--shadow-2); }
+.bcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bcover { margin: -4px -6px 2px; aspect-ratio: 3 / 2; border-radius: var(--r-sm); overflow: hidden; background: var(--fill-soft); }
+.bcover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bname { font-weight: 600; font-size: 13.5px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bprops { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bval { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--ink); }
+.bval .chip { margin: 0; }
+.bkey { flex: none; color: var(--muted); font-size: 11.5px; }
+.btext { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bcard .bval .bkey { min-width: 64px; }
+
+/* List: slim, quiet rows. */
+.blist { display: flex; flex-direction: column; }
+.brow {
+  display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 34px; padding: 4px 10px; text-align: left;
+  border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; background: transparent; color: var(--ink); font: inherit; cursor: pointer;
+}
+.brow:hover { background: var(--fill-hover); }
+.brow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.brow .bname { flex: 1 1 auto; min-width: 120px; font-weight: 500; font-size: 13px; -webkit-line-clamp: 1; }
+.brow .bval { flex: 0 1 auto; max-width: 30%; color: var(--muted); }
+.brow .bval .bkey { display: none; }
+
+/* Groups that fold */
+.bgroup + .bgroup { margin-top: 14px; }
+.bghead { display: flex; align-items: center; gap: 6px; padding: 4px 6px; margin: 0 0 8px -6px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink); font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; }
+.bghead:hover { background: var(--fill-hover); }
+.bghead .icon { width: 15px; height: 15px; color: var(--muted); }
+.bghead .chip { margin: 0; }
+.bgroup.shut .bghead { margin-bottom: 0; }
+
+/* "Shows" picker under the bar */
+.bpick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12px; }
+.bpickchip { height: 24px; padding: 0 9px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; }
+.bpickchip:hover:not(:disabled) { color: var(--ink); border-color: var(--accent); }
+.bpickchip.on { color: var(--ink); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.bpickchip:disabled { opacity: 0.45; cursor: default; }
+
+/* Totals row: stays at the bottom of the table while it scrolls */
+.basetable tfoot td { position: sticky; bottom: 0; z-index: 1; background: var(--panel); border-top: 1px solid var(--line); border-bottom: 0; padding: 3px 6px; }
+.basetable tfoot .totname { color: var(--muted); font-size: 12px; font-weight: 600; padding-left: 8px; }
+.totbtn { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; height: 24px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink); font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.totbtn:hover { background: var(--fill-hover); }
+.totbtn .totkind { color: var(--muted); font-size: 11.5px; }
+.totbtn b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.totbtn .totadd { color: var(--muted); opacity: 0; transition: opacity var(--dur-1) var(--ease); }
+.basetable tfoot tr:hover .totadd, .totbtn:focus-visible .totadd { opacity: 1; }
+.totdot { display: inline-block; width: 8px; height: 8px; border-radius: var(--r-pill); border: 1.5px solid var(--muted); }
+.totdot.on { background: var(--accent); border-color: var(--accent); }
+
+/* Clean look: no outlines on things that don't float or take typing; space and soft fills instead. */
+:root[data-clean='on'] .bcard { border-color: transparent; background: var(--fill-soft); box-shadow: none; border-radius: var(--r-lg); }
+:root[data-clean='on'] .bcard:hover { background: var(--fill-hover); border-color: transparent; box-shadow: none; }
+:root[data-clean='on'] .brow { border-bottom-color: var(--line-faint); }
+:root[data-clean='on'] .bpickchip { border-color: transparent; background: var(--fill-soft); }
+:root[data-clean='on'] .bpickchip.on { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+:root[data-clean='on'] .basetable tfoot td { border-top-color: var(--line-faint); }
+
+/* Phone: one card a row is fine, the list hides all but the first value. */
+:root[data-layout='phone'] .bcards { grid-template-columns: 1fr; }
+:root[data-layout='phone'] .brow .bval + .bval { display: none; }
+
+/* Calendar (src/views/Calendar.tsx) */
+.cal { flex: 1; min-height: 0; overflow: auto; }
+.calhead { display: flex; align-items: center; gap: 4px; padding: 4px 0 10px; }
+.calhead h3 { min-width: 190px; margin: 0; color: var(--ink); font-size: 17px; font-weight: 600; }
+.calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.calday { padding: 0 8px 2px; color: var(--overlay); font-size: 12.5px; }
+.calcell { min-height: 92px; padding: 5px; border-radius: var(--r-md); background: color-mix(in srgb, var(--surface) 45%, transparent); }
+.calcell.out { background: transparent; opacity: 0.55; }
+.calcell.over, .calnone.over { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.calnum { display: flex; align-items: center; justify-content: space-between; height: 22px; color: var(--muted); font-size: 12.5px; }
+.calnum span { min-width: 20px; padding: 0 3px; text-align: center; line-height: 20px; }
+.calcell.today .calnum span { border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.calnum button { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); opacity: 0; cursor: pointer; }
+.calcell:hover .calnum button, .calnum button:focus-visible { opacity: 1; }
+.calnum button:hover { background: var(--fill-hover); color: var(--ink); }
+.calnum .icon { width: 14px; height: 14px; }
+.calitem { display: block; width: 100%; margin-top: 2px; padding: 2px 7px; overflow: hidden; border: 0; border-radius: 6px; background: color-mix(in srgb, var(--cc) 17%, var(--panel)); color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.5; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.calitem:hover { background: color-mix(in srgb, var(--cc) 30%, var(--panel)); }
+.calmore { margin-top: 2px; padding: 1px 7px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; }
+.calmore:hover { color: var(--ink); }
+.calnone { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 10px; padding: 8px; border-radius: var(--r-md); color: var(--muted); font-size: 12.5px; }
+.calnone .calitem { width: auto; max-width: 220px; margin: 0; }
+.calnone > span { margin: 0 6px; }
+
+/* ---------- Worked-out columns (baseMore.ts, CalcEditor.tsx) ---------- */
+.basetable th.calc { color: var(--accent); }
+.basetable th .calcmark { width: 12px; height: 12px; vertical-align: -1px; margin-right: 3px; opacity: 0.8; }
+.calcerr { color: var(--red); }
+.basetable td.calccell { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.linkchip {
+  border: 0; background: var(--fill-soft); color: var(--accent); font: inherit; font-size: 12px; padding: 1px 7px; margin: 1px 4px 1px 0;
+  border-radius: var(--r-sm); cursor: pointer;
+}
+.linkchip:hover { text-decoration: underline; }
+.calcbox {
+  margin: 6px 12px; padding: 10px 12px; border-radius: var(--r-lg); background: var(--panel); box-shadow: 0 0 0 1px var(--line), var(--shadow-2);
+  display: flex; flex-direction: column; gap: 8px; max-width: 760px;
+}
+.calchead { display: flex; align-items: center; gap: 6px; }
+.calchead .grow { flex: 1; }
+.calchint { margin: 0; font-size: 12px; }
+.calcrow { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.calcrow input, .calcrow select { flex: 1; min-width: 0; height: 28px; }
+.calcrow input.calcsrc { font-family: var(--font-mono); font-size: 13px; }
+.calcchips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; }
+.calchelp { align-self: flex-start; font-size: 12px; }
+.calcfuncs { font-size: 12px; }
+.calcfuncs p { margin: 2px 0; line-height: 1.8; }
+.calcfuncs code { margin-right: 8px; padding: 1px 4px; border-radius: var(--r-sm); background: var(--fill-soft); }
+.calcprev { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 13px; padding: 6px 8px; border-radius: var(--r-md); background: var(--fill-soft); }
+.calcone b { font-weight: 600; }
+.calcbtns { display: flex; justify-content: flex-end; gap: 6px; }
+
+/* ---------- Timeline (Timeline.tsx) ---------- */
+.tl { --tlname: 200px; overflow: auto; flex: 1; min-height: 0; position: relative; font-size: 13px; }
+.tl.dragging, .tl.dragging * { cursor: grabbing !important; user-select: none; }
+.tlhead, .tlrow { display: flex; width: calc(var(--tlname) + var(--tlw)); }
+.tlhead { position: sticky; top: 0; z-index: 3; background: var(--bg-soft, var(--panel)); border-bottom: 1px solid var(--line-faint); height: 32px; }
+.tlname {
+  position: sticky; left: 0; z-index: 2; flex: 0 0 var(--tlname); width: var(--tlname); text-align: left; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; padding: 0 12px; border: 0; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer;
+  border-right: 1px solid var(--line-faint);
+}
+button.tlname:hover { color: var(--accent); }
+.tlcorner { display: flex; align-items: center; color: var(--muted); cursor: default; }
+.tltrack { position: relative; flex: 0 0 var(--tlw); width: var(--tlw); }
+.tlmark { position: absolute; top: 0; height: 100%; display: flex; align-items: center; padding-left: 4px; color: var(--muted); font-size: 11px; white-space: nowrap; border-left: 1px solid var(--line-faint); }
+.tlmark.big { color: var(--ink); font-weight: 600; }
+.tlbody { position: relative; }
+.tlrow { height: 34px; border-bottom: 1px solid var(--line-faint); }
+.tlrow .tlname { display: flex; align-items: center; }
+.tlrow .tltrack { background-image: linear-gradient(to right, var(--line-faint) 1px, transparent 1px); background-size: calc(var(--px) * 7) 100%; }
+.tltoday { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--red); opacity: 0.7; z-index: 1; pointer-events: none; }
+.tlbar {
+  position: absolute; top: 6px; height: 22px; border-radius: var(--r-sm); cursor: grab; display: flex; align-items: center; overflow: hidden;
+  background: color-mix(in srgb, var(--bc) 30%, var(--panel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bc) 70%, transparent);
+}
+.tlbar:hover { background: color-mix(in srgb, var(--bc) 42%, var(--panel)); }
+.tlbarname { flex: 1; min-width: 0; padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--ink); pointer-events: none; }
+.tlgrab { flex: 0 0 7px; align-self: stretch; cursor: ew-resize; }
+.tlgrab:hover { background: color-mix(in srgb, var(--bc) 60%, transparent); }
+.tlloosehead { padding: 10px 12px 4px; color: var(--muted); font-size: 12px; position: sticky; left: 0; width: max-content; }
+.tlrow.loose .tltrack { cursor: copy; }
+.tlrow.loose .tltrack:hover { background-color: var(--fill-soft); }
+
+/* ---------- Chart (Chart.tsx) ---------- */
+.chart { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
+.chart svg { display: block; width: 100%; max-height: 420px; }
+.chart.donut { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.chart.donut svg { width: 280px; height: 280px; flex: none; }
+.chart path, .chart rect, .chart circle { cursor: pointer; transition: opacity 0.12s; }
+.chgrid { stroke: var(--line-faint); }
+.chaxis { fill: var(--muted); font-size: 11px; text-anchor: end; font-family: var(--font-ui); }
+.chx { text-anchor: middle; }
+.chline { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.chpoint { fill: var(--panel); stroke: var(--accent); stroke-width: 2.5; }
+.chvalue { fill: var(--ink); font-size: 12px; font-weight: 600; text-anchor: middle; font-family: var(--font-ui); }
+.chbig { fill: var(--ink); font-size: 30px; font-weight: 600; text-anchor: middle; font-family: var(--font-ui); }
+.chsmall { fill: var(--muted); font-size: 12px; text-anchor: middle; font-family: var(--font-ui); }
+.chlegend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-width: 220px; font-size: 13px; }
+.chlegend li { display: grid; grid-template-columns: 12px 1fr auto 44px; align-items: center; gap: 8px; padding: 4px 8px; border-radius: var(--r-sm); cursor: default; }
+.chlegend li:hover { background: var(--fill-soft); }
+.chlegend li .muted { text-align: right; }
+.chdot { width: 10px; height: 10px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .chart path, .chart rect, .chart circle { transition: none; } }
+
+/* ---------- Sub-items and New page ▾ ---------- */
+.basetable td.namecell { white-space: nowrap; }
+.subfold { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; margin-right: 2px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer; vertical-align: middle; }
+.subfold .icon { width: 14px; height: 14px; }
+.subfold:hover { background: var(--fill-soft); color: var(--ink); }
+.subfold.none { cursor: default; }
+.subfold.none:hover { background: transparent; }
+.subcount { margin-left: 6px; font-size: 11px; color: var(--muted); padding: 0 6px; border-radius: 9px; background: var(--fill-soft); }
+.subadd { opacity: 0; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 4px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer; vertical-align: middle; }
+.subadd .icon { width: 13px; height: 13px; }
+tr:hover .subadd { opacity: 1; }
+.subadd:hover { background: var(--fill-soft); color: var(--ink); }
+.bnew { display: inline-flex; }
+.bnew > .btn:first-child:not(:only-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.bnewmore { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; padding: 0 6px !important; margin-left: 1px; }

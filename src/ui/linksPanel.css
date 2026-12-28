@@ -1,0 +1,33 @@
+/* Links panel (Nov 30, 2026; src/ui/LinksPanel.tsx, `linksPanel`). Loads with the panel. It sits on the right of the page,
+   inside .mdbody (notes, text files) or .docbody (docs), like the Outline on the left: no box, a soft divider, rows that fill
+   on hover. Gone when the page area is under 780px, in focus mode, on phones and in print (rules in app.css, "Links panel"). */
+.linkspanel { flex: none; width: 280px; min-height: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line-soft); }
+.linkspanel > header { display: flex; align-items: center; height: 36px; padding: 0 4px 0 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); }
+.linkspanel .lplist { flex: 1; min-height: 0; overflow: auto; padding: 0 6px 14px; }
+.linkspanel .lphead { display: flex; align-items: center; gap: 4px; width: 100%; height: 30px; margin-top: 6px; padding: 0 8px 0 4px; border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
+.linkspanel .lphead:hover { background: var(--fill-soft); }
+.linkspanel .lphead .icon { width: 14px; height: 14px; color: var(--overlay); transition: transform var(--dur-1) var(--ease); }
+.linkspanel .lphead.open .icon { transform: rotate(90deg); }
+.linkspanel .lphead > span:nth-child(2) { flex: 1; }
+.linkspanel .lpcount { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.linkspanel .lppart { display: flex; flex-direction: column; gap: 1px; padding: 2px 0 4px; }
+.linkspanel .lprow { display: flex; flex-direction: column; align-items: stretch; gap: 1px; width: 100%; padding: 5px 8px 6px 22px; border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.linkspanel button.lprow:hover, .linkspanel .lpment:hover { background: var(--fill-soft); }
+.linkspanel .lpname { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.linkspanel .lphd { color: var(--muted); font-weight: 400; }
+.linkspanel .lpline { color: var(--muted); font-size: 12px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  overflow-wrap: anywhere; }
+.linkspanel .lprow.missing .lpname { color: var(--muted); font-style: italic; }
+.linkspanel .lprow.missing .lpline { color: var(--overlay); }
+.linkspanel .lpment { flex-direction: row; align-items: flex-start; gap: 6px; padding: 0 6px 0 0; cursor: default; }
+.linkspanel .lpgo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 5px 0 6px 22px; border: 0; background: none; color: inherit; font: inherit;
+  text-align: left; cursor: pointer; }
+.linkspanel .lplink { flex: none; margin-top: 5px; }
+.linkspanel .lpnone { margin: 2px 8px 4px 22px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.linkspanel .lpagain { margin: 4px 0 0 22px; padding: 2px 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; align-self: flex-start; }
+.linkspanel .lpagain:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .linkspanel .lphead .icon { transition: none; } }
+.linkspanel .lpline mark { background: none; color: var(--ink); font-weight: 600; box-shadow: inset 0 -1px 0 var(--accent); }

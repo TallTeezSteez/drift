@@ -1,0 +1,76 @@
+/* PDF viewer (PdfView.tsx). Bar like the Word view's; white paper pages on the app's background. Loaded with the viewer only. */
+.pdfview { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.pv-bar { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 10px; border-bottom: 1px solid var(--line-faint); font-size: 13px; user-select: none; flex-wrap: wrap; }
+.pv-bar .pv-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
+.pv-bar .grow { flex: 1; }
+.pv-bar .btn.on, .pv-bar .iconbtn.on { background: var(--accent-soft); }
+.pv-pagebox { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; }
+.pv-pagebox input { width: 46px; text-align: center; padding: 2px 4px; }
+.pv-find { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; }
+.pv-find > .icon { opacity: 0.6; }
+.pv-find input { width: 170px; padding: 2px 6px; }
+.pv-find .pv-count { min-width: 64px; font-size: 12px; white-space: nowrap; }
+.pv-zoom { min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
+.pv-note { margin: 18px; font-size: 13px; }
+.pv-printing { display: flex; align-items: center; gap: 10px; margin: 6px 14px; }
+
+.pv-main { flex: 1; min-height: 0; display: flex; }
+.pv-pages { flex: 1; min-width: 0; overflow: auto; background: var(--ground); outline: none; position: relative; }
+.pv-track { position: relative; min-width: 100%; }
+.pv-page {
+  position: absolute; left: 50%; transform: translateX(-50%); background: var(--paper); box-shadow: var(--shadow-2);
+  overflow: hidden; --user-unit: 1; --total-scale-factor: calc(var(--scale-factor, 1) * var(--user-unit)); --scale-round-x: 1px; --scale-round-y: 1px;
+}
+.pv-page .pdf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pdf-links { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.pdf-link { position: absolute; pointer-events: auto; border-radius: var(--r-sm); }
+.pdf-link:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+
+/* Selectable text over the picture (the text layer rules from pdf.js's own viewer, Apache-2.0). */
+.textLayer {
+  color-scheme: only light; position: absolute; text-align: initial; inset: 0; overflow: clip; opacity: 1; line-height: 1;
+  letter-spacing: normal; word-spacing: normal; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; z-index: 2;
+  --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; user-select: text; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) {
+  z-index: 1; --font-height: 0; font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1; --rotate: 0deg; transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: transparent; }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; user-select: none; }
+.textLayer .pdf-hit { position: static; margin: -1px; padding: 1px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--yellow) 45%, transparent); }
+.textLayer .pdf-hit.on { background: color-mix(in srgb, var(--accent) 55%, transparent); }
+[data-main-rotation='90'] { transform: rotate(90deg) translateY(-100%); }
+[data-main-rotation='180'] { transform: rotate(180deg) translate(-100%, -100%); }
+[data-main-rotation='270'] { transform: rotate(270deg) translateX(-100%); }
+
+/* Side list: page pictures and bookmarks */
+.pv-side { width: 200px; overflow: hidden; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--line-faint); min-height: 0; }
+.pv-sidetabs { display: flex; align-items: center; gap: 4px; padding: 6px 8px; font-size: 12px; }
+.pv-sidetabs > button:not(.iconbtn) { border: 0; background: transparent; color: var(--muted); padding: 3px 8px; border-radius: var(--r-md); cursor: pointer; display: inline-flex; gap: 4px; align-items: center; font-size: 12px; }
+.pv-sidetabs > button.on { background: var(--fill-soft); color: var(--ink); }
+.pv-thumbs { flex: 1; overflow: auto; padding: 6px 0 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pv-thumb { border: 0; background: transparent; padding: 4px; border-radius: var(--r-md); cursor: pointer; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.pv-thumb:hover { background: var(--fill-soft); }
+.pv-thumb.on { background: var(--accent-soft); color: var(--ink); }
+.pv-thumbpic { width: 110px; background: var(--paper); box-shadow: var(--shadow-1); }
+.pv-thumbpic canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
+.pv-marks, .pv-marks ul { list-style: none; margin: 0; padding: 0; }
+.pv-marks { flex: 1; overflow: auto; padding: 4px 6px 24px; font-size: 12px; }
+.pv-marks ul { padding-left: 12px; }
+.pv-mark { display: flex; align-items: flex-start; }
+.pv-fold { width: 16px; flex: none; border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 3px 0; font-size: 10px; }
+.pv-marktitle { flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; color: var(--ink); cursor: pointer; padding: 3px 4px; border-radius: var(--r-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.pv-marktitle:hover { background: var(--fill-soft); }
+
+:root[data-layout='phone'] .pv-find input { width: 110px; }
+:root[data-layout='phone'] .pv-side { display: none; }
+
+/* Print: only the PDF's pages, one picture per sheet (pdfPrint.ts). */
+@media print {
+  #print-root.pdf-print img { display: block; margin: 0; break-after: page; }
+  #print-root.pdf-print img:last-child { break-after: auto; }
+}

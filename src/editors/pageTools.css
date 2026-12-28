@@ -1,0 +1,46 @@
+/* Page tools (pageTools.ts): the ⠿ block handle and the page top (cover band, icon, Add icon / Add cover). */
+.cm-bgrip {
+  position: absolute; z-index: 5; width: 20px; height: 24px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--overlay); cursor: grab;
+  opacity: 0; pointer-events: none; transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+.cm-bgrip[data-on] { opacity: 1; pointer-events: auto; }
+.cm-bgrip:hover { background: var(--fill-soft); color: var(--ink); }
+.cm-bdragging, .cm-bdragging * { cursor: grabbing !important; user-select: none; }
+.cm-bdragging .cm-bgrip { opacity: 1; background: var(--fill-soft); }
+.cm-bdrop { position: absolute; z-index: 4; height: 3px; border-radius: 2px; background: var(--accent); display: none; pointer-events: none; }
+.cm-bdrop[data-on] { display: block; }
+.cm-bghost {
+  position: absolute; z-index: 3; left: 0; right: 0; display: none; pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.cm-bghost[data-on] { display: block; }
+
+.cm-ptop { position: relative; margin: -8px -40px 6px; padding: 0 40px; font-family: var(--font-ui); }
+.cm-ptop:not(.has-cover) { padding-top: 4px; }
+.cm-pcover { position: relative; height: 168px; margin: 0 -40px 0; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.cm-pcover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cm-picon {
+  display: block; border: 0; background: transparent; padding: 2px 4px; margin: 0 0 2px -4px; border-radius: var(--r-md);
+  font-size: 52px; line-height: 1.1; cursor: pointer; font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+}
+.cm-picon:hover:not(:disabled) { background: var(--fill-soft); }
+.cm-picon:disabled { cursor: default; opacity: 1; color: inherit; }
+.has-cover .cm-picon { margin-top: -34px; position: relative; }
+.cm-padd { display: flex; gap: 4px; height: 26px; opacity: 0; transition: opacity 0.12s; }
+.cm-ptop:hover .cm-padd, .cm-padd:focus-within { opacity: 1; }
+.cm-pbtn {
+  border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px;
+  padding: 3px 8px; border-radius: var(--r-sm); cursor: pointer;
+}
+.cm-pbtn:hover { background: var(--fill-soft); color: var(--ink); }
+.cm-pchange {
+  position: absolute; right: 10px; bottom: 10px; opacity: 0; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); box-shadow: var(--shadow-1);
+}
+.cm-pcover:hover .cm-pchange { opacity: 1; }
+.cm-pchange:hover { background: var(--panel); }
+@media (prefers-reduced-motion: reduce) { .cm-bgrip, .cm-padd, .cm-pbtn { transition: none; } }
+/* Phones and tablets: no hover, so no handle (long-press keeps the old menu). */
+:root[data-layout='phone'] .cm-bgrip, :root[data-layout='tablet'] .cm-bgrip { display: none; }
+:root[data-layout='phone'] .cm-padd, :root[data-layout='tablet'] .cm-padd { opacity: 1; }

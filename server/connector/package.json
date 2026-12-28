@@ -1,0 +1,20 @@
+{
+  "name": "drift-connector",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Drift's connector: lets Claude and Codex search, read and write the notes folder on this computer.",
+  "type": "module",
+  "main": "stdio.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node stdio.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "marked": "^18.2.0",
+    "zod": "^4.6.7"
+  }
+}

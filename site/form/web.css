@@ -1,0 +1,36 @@
+/* Shared form page: the shared theme, then this page's own colors (it follows the phone's light or dark setting) and layout. */
+@import '../../theme/theme.css';
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; src: url('/fonts/IBMPlexSans-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; src: url('/fonts/IBMPlexSans-SemiBold.woff2') format('woff2'); }
+:root {
+  color-scheme: dark;
+  --ground: #181825; --panel: #1E1E2E; --surface: #313244; --line: #45475A; --overlay: #6C7086;
+  --ink: #CDD6F4; --muted: #A6ADC8; --accent: #CBA6F7; --accent-ink: #11111B; --accent-soft: #3A3350;
+  --ok: #A6E3A1; --err: #F38BA8; --warn: #FAB387; --blue: #89B4FA; --yellow: #F9E2AF; --teal: #94E2D5;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ground: #E6E9EF; --panel: #EFF1F5; --surface: #DCE0E8; --line: #CCD0DA; --overlay: #9CA0B0;
+    --ink: #4C4F69; --muted: #6C6F85; --accent: #8839EF; --accent-ink: #FFFFFF; --accent-soft: #E3D5FB;
+    --ok: #40A02B; --err: #D20F39; --warn: #FE640B; --blue: #1E66F5; --yellow: #DF8E1D; --teal: #179299;
+    --surface-2: #BCC0CC; --crust: #DCE0E8; --subtle: #8C8FA1; --shadow-rgb: 76, 79, 105;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-weight: 500; }
+.btn:hover { background: var(--surface); }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.webwrap { min-height: 100vh; padding: 28px 14px 60px; display: flex; justify-content: center; }
+.webwrap.embed { padding: 0; min-height: 0; }
+.webwrap .formfill { max-width: 680px; }
+.webnote { max-width: 680px; width: 100%; text-align: center; color: var(--muted); padding: 40px 16px; }
+.webnote h1 { color: var(--ink); font-size: 22px; margin: 0 0 8px; }
+.webpw { display: flex; flex-direction: column; gap: 10px; max-width: 360px; margin: 0 auto; }
+.webpw input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.webfoot { text-align: center; color: var(--overlay); font-size: 12px; margin-top: 14px; }

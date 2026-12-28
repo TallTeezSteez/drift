@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What Drift's windows may do (every device)",
+  "windows": [
+    "main",
+    "sticky-*"
+  ],
+  "permissions": [
+    "core:default",
+    "core:webview:allow-set-webview-zoom",
+    "core:event:default",
+    "opener:allow-open-url",
+    "process:allow-restart",
+    "dialog:default",
+    "notification:default"
+  ]
+}

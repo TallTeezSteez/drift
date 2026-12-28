@@ -1,0 +1,180 @@
+/* Drift Forms — loaded only with the form view. Colors come from the theme variables in app.css. */
+.formview { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.formtabs { display: flex; gap: 6px; padding: 10px 16px 0; justify-content: center; }
+.formtabs button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-weight: 500; }
+.formtabs button:hover { background: var(--surface); color: var(--ink); }
+.formtabs button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.formcount { min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+.formscroll { flex: 1; min-height: 0; overflow: auto; padding: 16px; }
+.formbuild, .formanswers { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.formgrow { flex: 1; }
+.formmuted { color: var(--overlay); font-size: 12px; }
+.formsub { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+
+.formcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.formhead { border-top: 4px solid var(--accent); }
+.formcard input, .formcard textarea, .formcard select, .formfill input, .formfill textarea, .formfill select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: inherit; }
+.formcard textarea, .formfill textarea { resize: vertical; }
+.formcard .formtitle { font-size: 22px; font-weight: 700; border: none !important; background: transparent !important; padding: 2px 0 !important; }
+.formdesc { min-height: 40px; }
+.formopts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
+.formopts label, .formreq, .formcheck { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.formpage { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: var(--r-xl); }
+.formpagehead { display: flex; align-items: center; gap: 8px; }
+.formpagehead input { flex: 1; padding: 6px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: transparent; color: var(--ink); font: 600 15px inherit; }
+.formpagehead input:hover, .formpagehead input:focus { border-color: var(--line); background: var(--panel); }
+.formpagenum { width: 26px; height: 26px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex: none; }
+.formpagedesc { padding: 6px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: transparent; color: var(--muted); font: inherit; font-size: 13px; }
+.formpagedesc:hover, .formpagedesc:focus { border-color: var(--line); background: var(--panel); }
+
+.formq { cursor: default; transition: border-color var(--dur-1) var(--ease); }
+.formq.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-soft); }
+.formq.over { border-top: 3px solid var(--accent); }
+.formqbar { display: flex; align-items: center; gap: 4px; }
+.formgrip { cursor: grab; color: var(--overlay); display: inline-flex; padding: 4px; border-radius: var(--r-sm); }
+.formgrip:hover { background: var(--panel); color: var(--ink); }
+.formtype { height: 26px; padding: 0 10px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 600; }
+.formtype:hover { color: var(--ink); }
+.formlabel { font-weight: 600; }
+.formsettings { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--r-lg); background: var(--panel); }
+.formsettings input, .formsettings select { background: var(--surface) !important; }
+.formrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.formrow label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.formrow label input { width: 80px; }
+.formrow .formwide { flex: 1; }
+.formrow .formwide select { flex: 1; }
+.formoptions { display: flex; flex-direction: column; gap: 6px; }
+.formoption { display: flex; gap: 6px; align-items: center; }
+.formoptions > .btn { align-self: flex-start; height: 28px; }
+.formsample { opacity: 0.7; pointer-events: none; }
+.formdropend { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: var(--r-lg); }
+.formdropend.over { background: var(--accent-soft); }
+.formactions { display: flex; gap: 8px; }
+
+/* fill */
+.formfillwrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.formdevice { display: flex; gap: 4px; }
+.formfill { width: 100%; max-width: 680px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--r-xl); padding: 22px; transition: max-width var(--dur-2) var(--ease); }
+.formfill.phone { max-width: 390px; padding: 16px; }
+.formfillhead h1 { margin: 0 0 6px; font-size: 24px; }
+.formfillhead p, .formfillpage p { margin: 0 0 12px; color: var(--muted); white-space: pre-wrap; }
+.formfillpage h2 { margin: 6px 0 4px; font-size: 17px; }
+.formprogress { position: relative; height: 22px; border-radius: var(--r-pill); background: var(--panel); overflow: hidden; margin: 8px 0 14px; }
+.formprogress div { height: 100%; background: var(--accent-soft); border-right: 2px solid var(--accent); transition: width var(--dur-2) var(--ease); }
+.formprogress span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.formfillq { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.formfillq.bad input, .formfillq.bad textarea, .formfillq.bad select { border-color: var(--err); }
+.formqlabel { font-weight: 600; }
+.formstar { color: var(--err); margin-left: 3px; }
+.formhelp { font-size: 13px; color: var(--muted); }
+.formerr { font-size: 13px; color: var(--err); }
+.formtextblock { margin: 0; white-space: pre-wrap; color: var(--muted); }
+.formchoices { display: flex; flex-direction: column; gap: 6px; }
+.formchoices label { display: flex; align-items: center; gap: 8px; }
+.formother { flex: 1; padding: 4px 8px !important; }
+.formpills { display: flex; flex-wrap: wrap; gap: 6px; }
+.formpills button { min-width: 44px; height: 36px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-weight: 600; }
+.formpills.scale button { min-width: 36px; padding: 0 8px; }
+.formpills button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.formstars { display: flex; gap: 2px; }
+.formstars button { border: none; background: none; color: var(--overlay); padding: 2px; }
+.formstars button.on { color: var(--yellow); }
+.formstars button.on svg { fill: currentColor; }
+.formaddress { display: flex; flex-direction: column; gap: 6px; }
+.formaddress .formrow input { flex: 1; width: auto; }
+.formgridwrap { overflow-x: auto; }
+.formgrid { border-collapse: collapse; width: 100%; font-size: 13px; }
+.formgrid th, .formgrid td { padding: 6px 8px; text-align: center; }
+.formgrid td:first-child { text-align: left; font-weight: 500; }
+.formgrid tbody tr:nth-child(odd) { background: var(--panel); }
+.formnav { display: flex; gap: 8px; padding-top: 16px; }
+.formdone { text-align: center; padding: 30px 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.formdonecheck { width: 54px; height: 54px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--ok); font-size: 28px; display: flex; align-items: center; justify-content: center; }
+.formdone p { margin: 0; font-size: 16px; white-space: pre-wrap; }
+.formempty { text-align: center; color: var(--overlay); padding: 30px; }
+
+/* answers */
+.formansbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.formseg { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line); }
+.formseg button { height: 26px; padding: 0 12px; border: none; border-radius: var(--r-pill); background: none; color: var(--muted); font-weight: 600; }
+.formseg button.on { background: var(--accent-soft); color: var(--accent); }
+.formsearch { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface); color: var(--overlay); }
+.formsearch input { border: none; background: none; color: var(--ink); font: inherit; outline: none; width: 180px; }
+.formavg { font-size: 13px; font-weight: 600; color: var(--accent); }
+.formbar { display: grid; grid-template-columns: minmax(80px, 30%) 1fr 30px; gap: 8px; align-items: center; font-size: 13px; }
+.formbarlabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.formbartrack { height: 10px; border-radius: var(--r-pill); background: var(--panel); overflow: hidden; }
+.formbartrack div { height: 100%; background: var(--accent); border-radius: var(--r-pill); }
+.formbarn { text-align: right; color: var(--muted); }
+.formlist { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.formtablewrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.formtable { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+.formtable th, .formtable td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.formtable th { position: sticky; top: 0; background: var(--surface); font-weight: 600; }
+.formtable tbody tr:hover { background: var(--surface); cursor: default; }
+
+/* logic */
+.formlogic { border: 1px solid var(--accent-soft); }
+.formlogic .formsub, .formending .formsub { display: flex; align-items: center; gap: 6px; }
+.formrule, .formjumps { display: flex; flex-direction: column; gap: 6px; }
+.formcond { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.formcond select, .formcond input { width: auto !important; flex: 1; min-width: 110px; }
+.formruleword { font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; min-width: 54px; }
+.formrule .btn, .formending .btn { height: 28px; }
+.formchipbtn { height: 24px; padding: 0 9px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; }
+.formchipbtn:hover { color: var(--accent); border-color: var(--accent); }
+.formlink { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; border: none; background: none; color: var(--overlay); font-size: 12px; padding: 2px 10px; border-radius: var(--r-pill); }
+.formlink:hover { color: var(--accent); background: var(--accent-soft); }
+.formpagelogic { padding: 10px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--accent-soft); }
+.formpagelogic select, .formpagelogic input { padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: inherit; }
+.formbadges { display: flex; flex-wrap: wrap; gap: 6px; }
+.formbadge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.formcalc { font-size: 18px; font-weight: 700; color: var(--accent); padding: 4px 0; }
+.formending { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--r-lg); background: var(--panel); }
+.formending .formrow textarea { flex: 1; }
+.formappear { animation: formin 0.18s ease-out; }
+@keyframes formin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* share */
+.formstatus { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--r-pill); background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 700; }
+.formstatus.on { background: var(--accent-soft); color: var(--ok); }
+.formlinkrow { display: flex; gap: 8px; }
+.formlinkrow input { flex: 1; font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 13px; }
+.formcard a.btn { color: var(--ink); text-decoration: none; }
+.formqr { display: flex; align-items: center; gap: 12px; }
+.formqr img { width: 132px; height: 132px; border-radius: var(--r-md); background: #fff; padding: 4px; image-rendering: pixelated; }
+.formtabs .dotlive { width: 7px; height: 7px; border-radius: var(--r-pill); background: var(--ok); }
+.formsub input { margin-top: 4px; font-weight: 400; }
+.formrow .formwide input { flex: 1; width: auto; }
+
+/* forms-core 2: one-page sections, systems, repeat groups, photos (shared with Airflow Design's job forms) */
+.formsection + .formsection { margin-top: 18px; }
+.formsection .formfillpage h2 { border-bottom: 2px solid var(--accent-soft); padding-bottom: 4px; }
+.formsystems { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 12px; }
+.formsystems button[role=tab] { height: 32px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-weight: 600; }
+.formsystems button[role=tab].on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.formlinkbtn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px; border: none; background: none; color: var(--accent); font-weight: 600; }
+.formlinkbtn.danger { color: var(--red); }
+.formgroup { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.formcopy { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 10px 12px; }
+.formcopyhead { font-weight: 700; font-size: 13px; color: var(--accent); margin-bottom: 4px; }
+.formcopygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0 12px; }
+.formcopygrid .formfillq { border-bottom: none; padding: 6px 0; }
+.formsub-q .formqlabel { font-size: 12px; }
+.formphotos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.formphotos label.btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.formphotos label.btn.disabled { opacity: .5; pointer-events: none; }
+.formthumb { position: relative; width: 64px; height: 64px; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.formthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.formthumbwait { display: block; width: 100%; height: 100%; }
+.formthumb button { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: var(--r-pill); border: none; background: color-mix(in srgb, var(--shade) 55%, transparent); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; }
+.formkeep { color: var(--yellow); font-weight: 700; }
+.formflags { flex-wrap: wrap; gap: 14px; }
+.formflags select { width: auto; margin-left: 6px; }
+.formsysname { width: 110px !important; padding: 4px 8px !important; }
+.formgroupedit { gap: 8px; }
+.formsubitem { border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.formsubitem select { width: auto; }
+.formkey { width: 70px !important; font-family: var(--font-mono, monospace); font-size: 12px; }

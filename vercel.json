@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run site:build",
+  "outputDirectory": "site/dist",
+  "framework": null,
+  "ignoreCommand": "[ \"$VERCEL_GIT_PREVIOUS_SHA\" != \"$VERCEL_GIT_COMMIT_SHA\" ] && P=${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} && git cat-file -e $P && git diff --quiet $P HEAD -- api site src/forms forms-core public vercel.json 'package*.json' tsconfig.web.json || exit 1",
+  "rewrites": [
+    {
+      "source": "/join",
+      "destination": "/join.html"
+    },
+    {
+      "source": "/claude",
+      "destination": "/claude.html"
+    },
+    {
+      "source": "/f/:id",
+      "destination": "/f.html"
+    },
+    {
+      "source": "/p/:id",
+      "destination": "/api/p?id=:id"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/f/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}

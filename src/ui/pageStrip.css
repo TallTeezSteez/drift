@@ -1,0 +1,22 @@
+/* The page strip (src/ui/PageStrip.tsx, `pageStrip`): takes no room of its own, it lies over the page's empty margin.
+   --sx = the edge it hangs on (the page area's left, or its right when the left margin is needed for the grip). */
+.pgstrip { position: relative; z-index: var(--z-sticky); flex: none; align-self: stretch; width: 0; min-height: 0; }
+.pgstrip nav { position: absolute; top: 50%; left: calc(var(--sx) + 8px); display: flex; flex-direction: column; width: 34px; max-height: calc(100% - 32px); transform: translateY(-50%); }
+.pgstrip[data-side='right'] nav { left: calc(var(--sx) - 42px); }
+.pgstrip nav button { display: flex; flex: 0 1 9px; align-items: center; min-height: 3px; padding: 0 4px; border: 0; background: none; cursor: pointer; }
+.pgstrip[data-side='right'] nav button { justify-content: flex-end; }
+.pgstrip nav i { width: 10px; height: 2px; border-radius: var(--r-xs); background: var(--overlay); opacity: 0.55; transition: width var(--dur-1) var(--ease), opacity var(--dur-1) var(--ease); }
+.pgstrip nav [data-depth='1'] i { width: 8px; }
+.pgstrip nav [data-depth='2'] i { width: 6px; }
+.pgstrip nav [data-near='3'] i { width: 12px; }
+.pgstrip nav [data-near='2'] i { width: 15px; }
+.pgstrip nav [data-near='1'] i { width: 19px; opacity: 0.8; }
+.pgstrip nav [data-near='0'] i { width: 26px; background: var(--muted); opacity: 1; }
+.pgstrip nav [aria-current] i { background: var(--ink); opacity: 1; }
+.pgstripcard { position: absolute; left: calc(var(--sx) + 48px); width: 320px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel);
+  color: var(--ink); box-shadow: var(--shadow-2); font-size: 13px; line-height: 1.5; pointer-events: none; animation: theme-fade var(--dur-1) var(--ease); }
+.pgstrip[data-side='right'] .pgstripcard { left: auto; right: calc(48px - var(--sx)); }
+.pgstripcard b { display: block; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.pgstripcard p { display: -webkit-box; overflow: hidden; margin: 2px 0 0; color: var(--muted); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+:root[data-focus] .pgstrip, :root[data-layout='phone'] .pgstrip { display: none; }
+@media (prefers-reduced-motion: reduce) { .pgstrip nav i { transition: none; } .pgstripcard { animation: none; } }

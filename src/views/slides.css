@@ -1,0 +1,43 @@
+/* Slides (src/views/Slides.tsx). The app's own look (dark stays dark); a slide's words grow with the screen.
+   Each slide is a size container, so the type follows the slide: full screen, or the small copies in All slides.
+   A short slide sits in the middle; a long one starts at the top and scrolls inside (margin: auto does both). */
+.slides { position: fixed; inset: 0; z-index: var(--z-modal); background: var(--ground); color: var(--ink); outline: none; user-select: none; }
+.slides.idle { cursor: none; }
+.slides .slide { position: absolute; inset: 0; container-type: size; overflow: auto; display: flex; flex-direction: column; scrollbar-width: thin; }
+.slides .slidebody.preview { box-sizing: border-box; width: 88cqw; max-width: none; margin: auto; padding: 7cqh 0;
+  font-size: calc(clamp(16px, 1.3cqw + 1.1cqh, 84px)); line-height: 1.45; user-select: none; }
+.slides .slidebody > :first-child { margin-top: 0; }
+.slides .slidebody > :last-child { margin-bottom: 0; }
+.slides .slidebody .slidetitle { font-size: 1.75em; line-height: 1.15; margin: 0 0 0.55em; }
+.slides .slidebody img, .slides .slidebody svg { max-height: 72cqh; }
+.slides .slidebody pre.code, .slides .slidebody pre:not(.code) { font-size: calc(0.8em); }
+.slides .slidebody a { pointer-events: none; }
+
+.slides .slcount { position: absolute; right: 20px; bottom: 14px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+.slides .slbar { position: absolute; top: 14px; right: 18px; z-index: 3; display: flex; gap: 6px; opacity: 0; pointer-events: none; transition: opacity var(--dur-2) var(--ease); }
+.slides .slbar.on { opacity: 1; pointer-events: auto; }
+/* B: the screen goes black (the theme's darkest color, all the way down) until B, Esc or a click. */
+.slides .slblack { position: absolute; inset: 0; z-index: 2; background: var(--crust); filter: brightness(0); }
+
+/* O: every slide as a small copy; click one to go there. */
+.slides .slgrid { position: absolute; inset: 0; z-index: 1; overflow: auto; background: var(--ground); padding: 64px 48px 48px;
+  display: grid; grid-template-columns: repeat(auto-fill, 256px); justify-content: center; align-content: start; gap: 26px 22px; }
+.slides .slthumb { display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.slides .slthumb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slides .slthumb.on span { color: var(--ink); font-weight: 600; }
+.slides .slmini { position: relative; width: 256px; height: 144px; overflow: hidden; border-radius: var(--r-md); background: var(--panel);
+  box-shadow: var(--shadow-1); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--dur-1) var(--ease); }
+.slides .slthumb:hover .slmini { outline-color: var(--line); }
+.slides .slthumb.on .slmini { outline-color: var(--accent); }
+.slides .slmini .slide { inset: auto; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; transform: scale(0.2); transform-origin: 0 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .slides .slbar, .slides .slmini { transition: none; } }
+
+/* Print slides / Save as PDF: one slide on each landscape page (Letter, 0.5 in margins), on white like every printout. */
+@media print { .slides { display: none !important; } }
+.print-doc.slides-print { font-size: 18pt; }
+.print-doc.slides-print .print-slide { box-sizing: border-box; min-height: 7.45in; display: flex; flex-direction: column; justify-content: center; break-after: page; page-break-after: always; }
+.print-doc.slides-print .print-slide:last-child { break-after: auto; page-break-after: auto; }
+.print-doc.slides-print .print-slide > :first-child { margin-top: 0; }
+.print-doc.slides-print .slidetitle { font-size: 1.75em; line-height: 1.15; margin: 0 0 0.5em; }
+.print-doc.slides-print img, .print-doc.slides-print svg { max-height: 6in; }

@@ -1,0 +1,27 @@
+/* A page as an endless board (EdgePage.tsx): dots, then the card with the page's editor, then Excalidraw with nothing behind it. */
+.editorwrap.edge { isolation: isolate; }
+.edge-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 17%, transparent) 1px, transparent 1.2px); pointer-events: none; }
+.edge-top { position: absolute; inset: 0; }
+.editorwrap.board.edge .excalidraw { --default-bg-color: transparent; background: none; }
+.edge-card { position: absolute; top: 0; left: 0; box-sizing: border-box; padding: 24px 32px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 5%, var(--panel)); box-shadow: 0 0 0 1px var(--line-soft), var(--shadow-1); transform-origin: 0 0; }
+.edge[data-edit] .edge-card { box-shadow: 0 0 0 1.5px var(--accent), var(--shadow-2); }
+/* The editor takes the height of its words here instead of scrolling inside itself. */
+.edge-card :is(.editorhost, .editorwrap) { display: block; height: auto; min-height: 0; padding: 0; overflow: visible; background: none; }
+.edge-card .cm-editor { height: auto !important; }
+.edge-card .cm-scroller { height: auto !important; min-height: 60px; padding: 0 !important; overflow: visible !important; }
+.edge-card .cm-content { max-width: none; margin: 0; padding: 0; }
+.edge-card .editorhost.paper .cm-content { min-height: 0; }
+.edge-card .preview { max-width: none; margin: 0; padding: 0; }
+/* Writing: mouse and keys go through the board to the card. Its buttons still work. */
+.edge[data-edit] .edge-top, .edge[data-edit] .edge-top :is(.excalidraw, .excalidraw-container, canvas) { pointer-events: none; }
+.edge .Island { box-shadow: 0 0 0 1px var(--line-soft), var(--shadow-1) !important; }
+.edge-words { display: inline-flex; white-space: nowrap; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 0; border-radius: var(--r-md); background: var(--panel); box-shadow: 0 0 0 1px var(--line-soft); color: var(--ink); font: 500 13px var(--font-ui); cursor: pointer; }
+.edge-words:hover { background: var(--surface); }
+.edge-words .icon { width: 15px; height: 15px; }
+/* Colors and lines don't go on the card, so their panel stays away while only the card is picked. */
+.edge[data-card] .App-menu__left { display: none; }
+
+/* Popovers from the page's bottom bar (Properties) sit over the board's own buttons. */
+.pane:has(.edge) .statusbar { position: relative; z-index: 6; }
+.pane:has(.edge) .propspop { background: var(--panel); backdrop-filter: none; }
+.pane:has(.propspop) .edge .layer-ui__wrapper__footer { display: none; }

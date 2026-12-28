@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Diagrams from text are drawn in this hidden page (src/lib/textDiagrams.ts), never in Drift's own page: whatever a diagram's
+         styles ask for while Mermaid draws and measures stays here, and this page may load nothing but Drift's own files (no web
+         pictures, fonts or connections). ws: only for the dev server's reload socket. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; base-uri 'none'; form-action 'none'" />
+    <title>Drift diagrams</title>
+  </head>
+  <body>
+    <script type="module" src="/src/diagramFrame/main.ts"></script>
+  </body>
+</html>

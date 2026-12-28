@@ -1,0 +1,16 @@
+/* Link preview card (Nov 30, 2026; src/lib/linkPreview.ts, `linkPreview`). Loads with the card, the first time a link is hovered.
+   It floats, so it has an outline and --shadow-2 in both looks. Its text uses Preview's rules (.preview), a bit smaller. */
+.peekcard { position: fixed; z-index: var(--z-toast); width: 420px; max-width: calc(100vw - 16px); max-height: 320px; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); box-shadow: var(--shadow-2);
+  cursor: pointer; user-select: none; animation: theme-fade var(--dur-1) var(--ease); }
+.peekhead { position: sticky; top: 0; padding: 8px 14px 6px; background: var(--panel); border-bottom: 1px solid var(--line-faint); }
+.peekcrumb { color: var(--overlay); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.peekname { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.peekcard .peekbody.preview { max-width: none; margin: 0; padding: 6px 14px 10px; font-size: 13px; line-height: 1.55; user-select: none; }
+.peekbody p, .peekbody ul, .peekbody ol { margin: 0.45em 0; }
+.peekbody > :first-child { margin-top: 0.3em; }
+.peekbody > :last-child { margin-bottom: 0; }
+.peekbody h1 { font-size: 1.35em; } .peekbody h2 { font-size: 1.2em; } .peekbody h3 { font-size: 1.08em; }
+.peekbody img { max-height: 140px; }
+.peeknote { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .peekcard { animation: none; } }
