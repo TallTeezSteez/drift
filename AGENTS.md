@@ -47,7 +47,7 @@ The repo is public: write "the owner", never a name, and keep addresses, keys an
 8. **Notes, Docs, Files and Inbox are fixed folders.** They can't be renamed, moved or deleted from the app.
 7. **Printing prints only the document,** on white paper, through `#print-root` and `src/ui/Print.tsx`. Never let
    app chrome or the dark theme leak into print.
-5. **One look across the owner's apps:** the shared theme lives in `theme/` (a copy; the master is the `theme` repo; read `theme/README.md`). Colors, corners,
+5. **One look across the owner's apps:** the shared theme lives in `theme/` (a copy; the master is the `theme/` folder in the `app-team` repo; read `theme/README.md`). Colors, corners,
    shadows, glass, buttons, dialogs, the settings window and menus come from there; `src/styles/app.css` is only Drift's own parts.
    Never write a color, corner size or shadow by hand: use the variables (`--accent`, `--r-md`, `--shadow-2`, `--line-soft`...).
    A change to the look goes into `theme/` first, checked in `theme/preview.html`.
