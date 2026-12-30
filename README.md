@@ -1,6 +1,15 @@
 # Drift
 
-A fast notes app for Windows and Mac. Your notes are plain files in a folder you own.
+Drift is a Windows and Mac writing app that keeps notes and documents in a folder you own.
+
+- Write plain text and Markdown notes without an account.
+- Lay out pages with footnotes, comments and suggested edits.
+- Keep a daily journal alongside your notes.
+- Map ideas on a canvas or in a mind map.
+
+![Drift with sample data](docs/showcase/1.jpg)
+
+## Get started
 
 - **Download for Windows:** [Drift-Setup.exe](https://github.com/TallTeezSteez/drift/releases/latest/download/Drift-Setup.exe). If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. After that it updates itself.
 - **No account needed.** Everything works without signing in, and nothing leaves your computer unless you share it.
